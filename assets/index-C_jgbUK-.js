@@ -1,0 +1,1 @@
+import{_ as o}from"./lite-BLiWt0zK.js";const t=document.querySelector(".collision");if(t){const n=()=>t.dispatchEvent(new Event("collisionend"));o(async()=>{const{playCollision:i}=await import("./collision-CIRzUjcb.js");return{playCollision:i}},[],import.meta.url).then(({playCollision:i})=>{t.isConnected&&i(t,n)}).catch(n)}

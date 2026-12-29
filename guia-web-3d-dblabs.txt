@@ -1,0 +1,23 @@
+﻿DBLABS   /   3D Web Design
+
+Cinco preguntas para preparar tu proyecto
+
+01   ¿Qué quieres que haga alguien después de visitar tu sitio?
+     Elige una acción principal, como consultar el catálogo, reservar
+     una mesa o solicitar una cotización.
+
+02   ¿Qué detalle de tu marca vale la pena explorar en 3D?
+     Piensa en un objeto, un lugar o un momento de la experiencia.
+
+03   ¿Quién lo va a explorar y desde qué dispositivo?
+     Describe dónde suele encontrarte tu público y qué necesita saber.
+
+04   ¿Con qué material contamos?
+     Reúne el logotipo, las fotos, las referencias y los modelos 3D
+     que tengas permiso de usar. Anota qué falta por producir.
+
+05   ¿Qué necesitamos para lanzar?
+     Incluye la fecha deseada, el presupuesto estimado, los idiomas
+     y las herramientas que debe conectar la web.
+
+Guarda tus respuestas y tenlas a mano para conversar con DBLABS.

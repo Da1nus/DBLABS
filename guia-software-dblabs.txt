@@ -1,0 +1,50 @@
+DBLABS    /    SOFTWARE DEVELOPMENT
+
+Guía para la primera conversación
+
+Elige una tarea que quieras mejorar. Describe un caso real con datos
+de ejemplo. Evita compartir contraseñas o información de clientes.
+
+1. ¿Qué tarea quieres resolver y quién la hace hoy?
+   Ejemplo — La persona de recepción registra las reservas de la web.
+
+   Tu respuesta
+
+
+2. ¿Cómo se hace hoy, desde el primer paso hasta el último?
+   Incluye las herramientas y los datos que pasan de una a otra.
+
+   Tu respuesta
+
+
+3. ¿Dónde se acumulan retrasos o se repite trabajo?
+   ¿Con qué frecuencia ocurre? ¿Hay casos especiales?
+
+   Tu respuesta
+
+
+4. ¿Quién necesita ver, editar o aprobar la información?
+   Anota si trabaja desde el computador, una tableta o el celular.
+
+   Tu respuesta
+
+
+5. ¿Qué tendría que hacer la primera versión para que ya sea útil?
+   Ejemplo — Al cambiar una reserva se libera la mesa anterior.
+
+   Tu respuesta
+
+
+6. ¿Cómo sabrás que la solución funciona?
+   ¿Hay una fecha importante para empezar a usarla?
+
+   Tu respuesta
+
+
+7. Si usaras un agente de IA, ¿qué podría hacer por su cuenta?
+   ¿A qué datos tendría acceso? ¿Qué decisiones deberían pasar por ti?
+
+   Tu respuesta
+
+
+Guarda una copia con tus respuestas para revisarla junto a DBLABS.

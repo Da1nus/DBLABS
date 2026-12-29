@@ -3,14 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style media="(width > 768px) and (prefers-reduced-motion: no-preference) and (not (pointer: coarse))">
+      @view-transition { navigation: auto }
+    </style>
+    <link rel="expect" href="#promesa" blocking="render" />
     <meta name="theme-color" content="#070708" />
     <meta name="description" content="DBLABS, estudio digital de Daniel Betancourth en Colombia. Diseño UX/UI, sitios web 3D y desarrollo para marcas que quieren llevar su experiencia a la pantalla." />
     <title>DBLABS — Diseño web 3D y desarrollo en Colombia</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-dblabs-db-32.png" />
-    <script type="module" crossorigin src="./assets/index-Dewc4_1A.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CBVN51-e.css">
+    <link rel="author" href="./earth-credits.txt" title="Origen de la vista de la Tierra" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-dblabs-db-32.png" />
+    <script type="module" crossorigin src="./assets/index-C_jgbUK-.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/lite-BLiWt0zK.js">
+    <link rel="stylesheet" crossorigin href="./assets/lite-BvYuAfcI.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DuIxXOho.css">
   </head>
   <body id="inicio">
+    <script>
+      // Start before first paint. A slow or failed import must never block the page.
+      (() => {
+        const desktop = matchMedia('(width > 768px) and (prefers-reduced-motion: no-preference) and (not (pointer: coarse))');
+        const navigation = performance.getEntriesByType('navigation')[0]?.type;
+        const reload = navigation === 'reload';
+        const replay = reload || new URLSearchParams(location.search).get('intro') === '1';
+        if (!desktop.matches || navigator.connection?.saveData || document.hidden ||
+            (location.hash && !(reload && location.hash === '#inicio')) ||
+            scrollY || navigation === 'back_forward') return;
+        if (!replay) {
+          if (navigation !== 'navigate' || document.referrer.startsWith(location.origin + '/')) return;
+          try { if (sessionStorage.getItem('dblabs-intro')) return; } catch {}
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'collision';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.append(canvas);
+        const events = new AbortController();
+        const options = { signal: events.signal, passive: true };
+        const finish = () => {
+          clearTimeout(deadline);
+          clearTimeout(startup);
+          events.abort();
+          canvas.remove();
+          canvas.width = canvas.height = 1;
+          canvas.dispatchEvent(new Event('collisioncomplete'));
+        };
+        const startup = setTimeout(() => { if (!canvas.hasAttribute('data-playing')) finish(); }, 650);
+        const deadline = setTimeout(finish, 7000);
+        for (const event of ['pointerdown', 'keydown', 'wheel', 'scroll', 'focusin', 'pagehide', 'hashchange'])
+          window.addEventListener(event, finish, options);
+        document.addEventListener('visibilitychange', finish, options);
+        desktop.addEventListener('change', finish, options);
+        canvas.addEventListener('collisionend', finish, options);
+      })();
+    </script>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <symbol id="mark" viewBox="0 0 40 40">
         <path fill="currentColor" fill-rule="evenodd" d="M3 6h13l5 5 5-5h7l4 4v7l-3 3 3 3v7l-4 4h-7l-5-5-5 5H3zm6 6v16h5l7-8-7-8zm16 5h6v-5h-3zm0 6 3 5h3v-5z"/>
@@ -31,13 +76,12 @@
           <details class="service-menu">
             <summary class="nav-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>Servicios</summary>
             <ul class="service-menu__list">
-              <li><a href="#servicio-3d">3D Web Design</a></li>
-              <li><a href="#servicio-media">Media buyer</a></li>
-              <li><a href="#servicio-software">Software Development</a></li>
-              <li><a href="#servicio-community">Community Manager</a></li>
+              <li><a href="./3d-web-design.html">3D Web Design</a></li>
+              <li><a href="./branding.html">Branding</a></li>
+              <li><a href="./software-development.html">Software Development</a></li>
+              <li><a href="./community-manager.html">Community Manager</a></li>
             </ul>
           </details>
-          <a class="nav-link" href="#precios"><span class="nav-price-symbol" aria-hidden="true">$</span>Precios</a>
           <a class="nav-link mobile-only" href="#contacto"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contacto</a>
           <div class="liquid-action liquid-action--nav" data-liquid-action>
             <a class="nav-contact liquid-action__fallback" data-liquid-semantic href="#contacto">Contacto</a>
@@ -47,30 +91,114 @@
       </div>
     </header>
     <main id="contenido">
-      <section class="hero" aria-labelledby="promesa">
-        <div class="hero-copy wrap">
-          <h1 id="promesa">Diseñamos sitios web de impacto</h1>
-          <p>Creamos sitios 3D interactivos que le dan vida a tu marca y guían a tus visitantes hacia el siguiente paso.</p>
-          <div class="hero-actions">
-            <div class="liquid-action liquid-action--primary" data-liquid-action>
-              <a class="button primary liquid-action__fallback" href="#trabajo" data-liquid-semantic>Ver Mala Mía</a>
-              <div class="liquid-action__mount" data-liquid-metal data-liquid-text="Ver Mala Mía" aria-hidden="true"></div>
+      <div class="journey">
+        <div class="journey-stage">
+          <section class="hero" aria-labelledby="promesa">
+            <div class="loom">
+              <picture>
+                <source media="(max-width: 768px) and (max-aspect-ratio: 4/5), (pointer: coarse) and (max-aspect-ratio: 4/5)" srcset="media/lite/loom-tall.webp" />
+                <source media="(max-width: 768px), (pointer: coarse)" srcset="media/lite/loom-wide.webp" />
+                <source media="(max-aspect-ratio: 4/5)" srcset="media/loom-tall.webp" />
+                <img src="./media/loom-entry.webp" width="2420" height="1573" alt="" fetchpriority="high" />
+              </picture>
+              <div data-loom></div>
+              <div class="hero-copy wrap">
+                <h1 id="promesa">Diseñamos impacto</h1>
+                <p>Creamos sitios 3D interactivos que le dan vida a tu marca y guían a tus visitantes hacia el siguiente paso.</p>
+              </div>
             </div>
-            <div class="liquid-action" data-liquid-action>
-              <a class="button primary liquid-action__fallback" href="#proceso" data-liquid-semantic>Cómo trabajamos</a>
-              <div class="liquid-action__mount" data-liquid-metal data-liquid-text="Cómo trabajamos" aria-hidden="true"></div>
+          </section>
+          <div class="interlude">
+            <div class="stardust" aria-hidden="true"></div>
+            <div class="earth-pan" aria-hidden="true">
+              <div class="earth-view">
+                <div class="earth-globe">
+                  <picture>
+                    <source media="(max-width: 768px), (pointer: coarse)" srcset="media/lite/earth-day.webp" />
+                    <img class="earth-day" alt="" width="3840" height="2160" loading="lazy" decoding="async"
+                      src="./media/earth-view-1920.webp"
+                      srcset="media/earth-view-1920.webp 1920w, media/earth-view-3840.webp 3840w"
+                      sizes="max(100vw, min(170svh, 201vw))" />
+                  </picture>
+                </div>
+                <div class="earth-sun"></div>
+              </div>
             </div>
+            <p class="statement"><span>Webs en 3D</span> <span>que puedes explorar</span></p>
           </div>
+          <section class="room" id="servicios" aria-labelledby="room-title">
+            <div class="room-caption">
+              <h2 id="room-title">Servicios y casos</h2>
+              <span>DBLABS · Colombia</span>
+            </div>
+            <div class="room-scene" aria-hidden="true">
+              <div class="room-wall"></div>
+              <div class="room-light"></div>
+            </div>
+            <div class="room-deck">
+              <div class="room-track">
+                <a class="room-card" id="servicio-3d" href="./3d-web-design.html" draggable="false">
+                  <div class="room-art">
+                    <picture class="responsive-image"><source media="(max-width: 768px), (pointer: coarse)" srcset="media/lite/prisma.webp" /><img src="./media/prisma.webp" alt="" loading="lazy" decoding="async" draggable="false" /></picture>
+                    <span>UX/UI</span>
+                  </div>
+                  <h3>3D Web Design</h3>
+                  <p>Sitios interactivos con escenas 3D propias.</p>
+                  <div class="card-signature" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#mark"/></svg><svg class="icon"><use href="#arrow"/></svg></div>
+                </a>
+                <a class="room-card" id="servicio-branding" href="./branding.html" draggable="false">
+                  <div class="room-art">
+                    <picture class="responsive-image"><source media="(max-width: 768px), (pointer: coarse)" srcset="media/lite/branding.webp" /><img src="./media/services/branding.webp" alt="" loading="lazy" decoding="async" draggable="false" /></picture>
+                    <span>Identidad</span>
+                  </div>
+                  <h3>Branding</h3>
+                  <p>Logotipo, color y tipografía para tu marca.</p>
+                  <div class="card-signature" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#mark"/></svg><svg class="icon"><use href="#arrow"/></svg></div>
+                </a>
+                <a class="room-card" id="servicio-software" href="./software-development.html" draggable="false">
+                  <div class="room-art">
+                    <picture class="responsive-image"><source media="(max-width: 768px), (pointer: coarse)" srcset="media/lite/globe.webp" /><img src="./media/services/globe.webp" alt="" loading="lazy" decoding="async" draggable="false" /></picture>
+                    <span>Código</span>
+                  </div>
+                  <h3>Software Development</h3>
+                  <p>Aplicaciones e integraciones a la medida.</p>
+                  <div class="card-signature" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#mark"/></svg><svg class="icon"><use href="#arrow"/></svg></div>
+                </a>
+                <a class="room-card" id="servicio-community" href="./community-manager.html" draggable="false">
+                  <div class="room-art">
+                    <picture class="responsive-image"><source media="(max-width: 768px), (pointer: coarse)" srcset="media/lite/yepes-producto.webp" /><img loading="lazy" decoding="async" src="./media/yepes-producto.webp" alt="" draggable="false" /></picture>
+                    <span>Redes</span>
+                  </div>
+                  <h3>Community Manager</h3>
+                  <p>Contenido y gestión de tus redes sociales.</p>
+                  <div class="card-signature" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#mark"/></svg><svg class="icon"><use href="#arrow"/></svg></div>
+                </a>
+                <a class="room-card" id="servicio-mala-mia" href="#trabajo" draggable="false">
+                  <div class="room-art">
+                    <picture class="responsive-image"><source media="(max-width: 768px), (pointer: coarse)" srcset="media/lite/mala-mia.webp" /><img src="./media/mala-mia.webp" alt="" loading="lazy" decoding="async" draggable="false" /></picture>
+                    <span>Caso de éxito</span>
+                  </div>
+                  <h3>Mala Mía</h3>
+                  <p>El ambiente de un gastrobar de Cartago.</p>
+                  <div class="card-signature" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#mark"/></svg><svg class="icon"><use href="#arrow"/></svg></div>
+                </a>
+              </div>
+              <span class="room-cursor" aria-hidden="true">Arrastra</span>
+            </div>
+            <div class="room-actions" hidden>
+              <button type="button" aria-label="Tarjeta anterior" data-step="-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button>
+              <a class="room-open" href="./3d-web-design.html">Ver servicio</a>
+              <button type="button" aria-label="Tarjeta siguiente" data-step="1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+              <span class="room-index" role="status" aria-live="polite" aria-atomic="true"></span>
+            </div>
+            <p class="room-help">Arrastra o usa ← →<br />Clic para centrar o abrir</p>
+          </section>
         </div>
-        <div class="stage" aria-hidden="true">
-          <img class="solid-poster" src="./media/one-solid-glass-1280.webp" srcset="media/one-solid-glass-1280.webp 1280w, media/one-solid-glass-4k.webp 3840w" sizes="(max-width: 700px) 100vw, (max-width: 1617px) 47vw, 760px" alt="" width="3840" height="3350" decoding="async" />
-          <div data-solid-glass></div>
-        </div>
-      </section>
+      </div>
       <section class="work wrap" id="trabajo" aria-labelledby="work-heading">
         <article class="project">
           <div class="project-cover">
-            <img class="project-photo" src="./media/mala-mia.webp" width="1600" height="900" alt="" />
+            <picture class="responsive-image"><source media="(max-width: 768px), (pointer: coarse)" srcset="media/lite/mala-mia.webp" /><img class="project-photo" loading="lazy" decoding="async" src="./media/mala-mia.webp" width="1600" height="900" alt="" /></picture>
             <div class="project-type"><span class="mini-line"></span> Gastrobar <span>/</span> Cartago</div>
             <h2 id="work-heading">Mala <em>Mía</em></h2>
             <p>Una web que lleva el ambiente de un gastrobar de Cartago a la pantalla y facilita encontrar la carta y consultar una reserva.</p>
@@ -88,40 +216,87 @@
               <div class="liquid-action__mount liquid-action__mount--disclosure" data-liquid-metal data-liquid-text="Explorar el caso" aria-hidden="true"></div>
             </div>
             <div class="liquid-action liquid-action--project" data-liquid-action>
-              <a class="project-site liquid-action__fallback" data-liquid-semantic href="https://lightblue-horse-134591.hostingersite.com/" target="_blank" rel="noopener noreferrer">Ver sitio en vivo</a>
+              <a class="project-site liquid-action__fallback" data-liquid-semantic href="https://malamiagastrobar.com/" target="_blank" rel="noopener noreferrer">Ver sitio en vivo</a>
               <div class="liquid-action__mount" data-liquid-metal data-liquid-text="Ver sitio en vivo" aria-hidden="true"></div>
             </div>
           </div>
         </article>
       </section>
-      <section class="services wrap" id="servicios" aria-label="Servicios">
-        <div class="service-grid">
-          <article class="service-main" id="servicio-3d">
-            <div class="service-light" aria-hidden="true"></div>
-            <div class="glass-key" aria-hidden="true">
-              <picture>
-                <source srcset="media/tecla-cristal-1280.webp 1280w, media/tecla-cristal-4k.webp 3840w" sizes="(max-width: 900px) calc(100vw - 96px), (max-width: 1707px) 36vw, 592px" />
-                <img src="./media/tecla-cristal-1280.webp" alt="" width="3840" height="2031" loading="lazy" decoding="async" />
-              </picture>
-              <div data-glass-key></div>
-            </div>
-            <div><h3>3D Web Design</h3><p>Diseñamos y desarrollamos tu sitio con una escena 3D propia. La entrega incluye diseño UX/UI, adaptación a móvil y preparación para publicación.</p></div>
-          </article>
-          <div class="service-list">
-            <article id="servicio-media"><span class="service-icon" aria-hidden="true">
-              <svg width="25" height="25" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.5 4.2a10 10 0 1 0 9.3 9.3M13.8 9a5.3 5.3 0 1 0 5.2 5.2"/>
-                <path d="m14 14 6.8-6.8m0 0 .2-4.1 1.7 2.2 2.3 1.7-4.2.2"/>
-                <circle cx="14" cy="14" r="1.5" fill="currentColor" stroke="none"/>
-              </svg>
-            </span><div><h3>Media buyer</h3><p>Planificamos tu pauta digital, probamos anuncios y ajustamos la inversión según los resultados de cada campaña.</p></div>
-            </article>
-            <article id="servicio-software"><span class="service-icon code" aria-hidden="true">‹/›</span><div><h3>Software Development</h3><p>Aplicaciones web, herramientas e integraciones a medida para tu operación.</p></div>
-            </article>
-            <article id="servicio-community"><span class="service-icon" aria-hidden="true">✳</span><div><h3>Community Manager</h3><p>Creamos conceptos y piezas visuales para tus redes, campañas y lanzamientos. Producimos contenido de alta calidad y gestionamos tu comunidad para posicionar tu marca en línea.</p></div>
-            </article>
+      <section class="service-details wrap" aria-label="Qué incluye cada servicio">
+        <article class="service-detail" id="detalle-branding" aria-labelledby="title-branding">
+          <div class="service-visual visual-branding" data-film="branding">
+            <picture>
+              <picture class="responsive-image"><source media="(max-width: 768px), (pointer: coarse)" srcset="media/lite/branding.webp" /><img src="./media/services/branding.webp" alt="" loading="lazy" decoding="async" /></picture>
+            </picture>
+            <video muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
           </div>
-        </div>
+          <div class="detail-copy">
+            <p class="detail-service">Branding</p>
+            <h2 id="title-branding">Una identidad que se reconoce</h2>
+            <ul>
+              <li><svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l3-9 10-8 4 4-8 10-9 3Zm3-9 6 6m1-11 4 4M4 20l6-6"/></svg><div><h3>Identidad visual</h3><p>Diseñamos el logotipo y sus variantes para que tu marca se reconozca desde un avatar hasta un aviso.</p></div></li>
+              <li><svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c2 0 2-2 1-3.5s0-3 2-3H18c5 0 4-11.5-6-11.5ZM7 11h.2M10 7h.2M15 7h.2M18 10h.2"/></svg><div><h3>Color y tipografía</h3><p>Elegimos una paleta y una familia tipográfica que expresen la personalidad de tu marca.</p></div></li>
+              <li><svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><div><h3>Guía de marca</h3><p>Reunimos las reglas de uso y ejemplos para que tu equipo pueda aplicarlas en redes, web y piezas impresas.</p></div></li>
+            </ul>
+            <a class="detail-link" href="./branding.html">Conocer el servicio de Branding</a>
+          </div>
+        </article>
+        <article class="service-detail" id="detalle-web" aria-labelledby="title-web">
+          <div class="service-visual visual-web" data-film="web-mobile">
+            <picture>
+              <picture class="responsive-image"><source media="(max-width: 768px), (pointer: coarse)" srcset="media/lite/web-mobile.webp" /><img src="./media/services/web-mobile.webp" alt="" loading="lazy" decoding="async" /></picture>
+            </picture>
+            <video muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+            <span class="film-brand" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#mark"/></svg>DBLABS</span>
+          </div>
+          <div class="detail-copy">
+            <p class="detail-service">3D Web Design</p>
+            <h2 id="title-web">Lleva tu sitio web al siguiente nivel</h2>
+            <ul>
+              <li><svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 8-7 2-3 7L4 3Z"/></svg><div><h3>Diseño de la experiencia</h3><p>Organizamos la información y las acciones para que tus visitantes sepan dónde ir y qué hacer.</p></div></li>
+              <li><svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10"/></svg><div><h3>Interacción en 3D</h3><p>Diseñamos escenas que permiten explorar tu producto, girarlo o descubrir sus detalles al desplazarse.</p></div></li>
+              <li><svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 16H3V4h17v5M6 20h6m-3-4v4m6-10h7v11h-7zM18 18h1"/></svg><div><h3>Adaptación a cada pantalla</h3><p>Ajustamos la composición, los controles y la carga de recursos para computador, tablet y celular.</p></div></li>
+            </ul>
+            <a class="detail-link" href="./3d-web-design.html">Conocer el servicio de 3D Web Design</a>
+          </div>
+        </article>
+        <article class="service-detail" id="detalle-community" aria-labelledby="title-community">
+          <div class="service-visual visual-community" data-film="community">
+            <picture>
+              <img src="./media/services/community.webp" alt="" loading="lazy" decoding="async" />
+            </picture>
+            <video muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+            <span class="film-brand" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#mark"/></svg>DBLABS</span>
+          </div>
+          <div class="detail-copy">
+            <p class="detail-service">Community Manager</p>
+            <h2 id="title-community">Contenido para tu comunidad</h2>
+            <ul>
+              <li><svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M8 14h2m4 0h2m-8 3h2"/></svg><div><h3>Plan editorial</h3><p>Definimos los temas, formatos y fechas de publicación según los objetivos de tu marca.</p></div></li>
+              <li><svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v14H3zM15 10l6-4v12l-6-4z"/></svg><div><h3>Fotografía y video</h3><p>Producimos imágenes y videos para mostrar tus productos, tu equipo y las historias detrás de cada lanzamiento.</p></div></li>
+              <li><svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4V4Zm4 5h8m-8 3h5"/></svg><div><h3>Conversación y seguimiento</h3><p>Respondemos a tu comunidad y usamos sus preguntas y reacciones para orientar las próximas publicaciones.</p></div></li>
+            </ul>
+            <a class="detail-link" href="./community-manager.html">Conocer el servicio de Community Manager</a>
+          </div>
+        </article>
+        <article class="service-detail" id="detalle-software" aria-labelledby="title-software">
+          <div class="service-visual visual-software" data-film="software">
+            <picture>
+              <picture class="responsive-image"><source media="(max-width: 768px), (pointer: coarse)" srcset="media/lite/software.webp" /><img src="./media/services/software.webp" alt="" loading="lazy" decoding="async" /></picture>
+            </picture>
+            <video muted loop playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+          </div>
+          <div class="detail-copy">
+            <p class="detail-service">Software Development</p>
+            <h2 id="title-software">Software para tu operación</h2>
+            <ul>
+              <li><svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><div><h3>Aplicaciones a medida</h3><p>Creamos herramientas para que tu equipo gestione reservas, pedidos o información de clientes desde un solo lugar.</p></div></li>
+              <li><svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h6v6H3zM15 14h6v6h-6zM9 7h6a3 3 0 0 1 3 3v4M6 10v4a3 3 0 0 0 3 3h6"/></svg><div><h3>Integraciones</h3><p>Conectamos las plataformas que ya usas para que compartan información sin duplicar registros.</p></div></li>
+              <li><svg class="benefit-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-6 2v4"/></svg><div><h3>Automatización de tareas</h3><p>Convertimos pasos repetitivos, como enviar avisos o preparar reportes, en procesos automáticos.</p></div></li>
+            </ul>
+            <a class="detail-link" href="./software-development.html">Conocer el servicio de Software Development</a>
+          </div>
+        </article>
       </section>
       <section class="process wrap" id="proceso" aria-labelledby="process-heading">
         <h2 id="process-heading">Cómo trabajamos</h2>
@@ -142,11 +317,6 @@
           <p>Probamos la navegación, el tacto y la carga en distintos tamaños de pantalla antes de publicar.</p>
         </article>
         </div>
-      </section>
-      <section class="prices wrap" id="precios" aria-labelledby="prices-heading">
-        <h2 id="prices-heading">Precios</h2>
-        <p>La cotización depende del número de páginas, la complejidad de la escena 3D y las integraciones que necesite el sitio.</p>
-        <a href="#contacto">Qué preparar para cotizar <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </section>
       <section class="contact wrap" id="contacto" aria-labelledby="contact-heading">
         <div class="contact-inner"><div><h2 id="contact-heading">Hablemos de<br /><em>tu proyecto.</em></h2><p>Cuéntame qué hace tu marca, qué quieres lograr con el sitio y para cuándo lo necesitas.</p></div>

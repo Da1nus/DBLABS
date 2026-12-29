@@ -1,0 +1,16 @@
+DBLABS · Vista de la Tierra
+
+La escena activa usa la grabación «Earth view» aportada al proyecto.
+Selección y alineación de fotogramas, reconstrucción del área del título,
+reescalado a 1920 × 1080 y 3840 × 2160 y proyección sobre la esfera por DBLABS.
+
+Mapa diurno para completar la superficie fuera del encuadre de Earth view
+
+Earth Day Map y Earth Clouds de Solar System Scope / INOVE
+https://www.solarsystemscope.com/textures/
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Adaptaciones de DBLABS para earth-surface.webp y earth-poster.webp:
+composición de superficie y nubes, ajuste de color, sombras, resolución,
+proyección esférica e iluminación atmosférica.
